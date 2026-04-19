@@ -29,6 +29,9 @@ public partial class ClientDashboard : UserControl
         _authSession = authSession;
         _ = refreshShell;
         _logout = logout;
+
+
+        NavLogout.Click += (_, _) => _logout();
         LogoutButton.Click += (_, _) => _logout();
         TopUpButton.Click += async (_, _) => await TopUpAsync();
         RefreshButton.Click += (_, _) => _ = LoadAsync();
@@ -36,6 +39,7 @@ public partial class ClientDashboard : UserControl
         ReviewTargetType.SelectedIndex = 0;
         Loaded += (_, _) => _ = LoadAsync();
     }
+
 
     private async Task LoadAsync()
     {
