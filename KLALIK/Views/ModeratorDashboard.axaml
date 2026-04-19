@@ -1,0 +1,74 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             x:Class="Mathieu.Views.ModeratorDashboard">
+  <DockPanel Background="#FF1E1E2E">
+
+    <Border DockPanel.Dock="Top" Padding="16,12" Background="#FF2A2A3C" CornerRadius="0,0,12,12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Text="Панель модератора" VerticalAlignment="Center" Foreground="#FFE0E6F0" FontSize="16" FontWeight="SemiBold"/>
+        <Button x:Name="LogoutButton" Grid.Column="1" Content="Выйти" Padding="12,6" Background="#FFE64545" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+      </Grid>
+    </Border>
+    <TabControl Margin="16">
+      <TabItem Header="Услуги и коллекции">
+        <Grid ColumnDefinitions="280,*" Margin="0,10,0,0" ColumnSpacing="12">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+              <Button x:Name="NewServiceButton" Content="Новая услуга" Padding="12,6" Background="#FF4C8BF5" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+              <Button x:Name="SaveServiceButton" Content="Сохранить" Padding="12,6" Background="#FF5C5C7A" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+            </StackPanel>
+            <ListBox x:Name="ServicesListBox" Background="#FF2A2A3C" BorderThickness="0"/>
+          </DockPanel>
+          <ScrollViewer Grid.Column="1">
+            <StackPanel Spacing="12" Margin="10,0,0,0">
+              <TextBlock Text="Редактирование услуги" Foreground="#FFE0E6F0" FontWeight="SemiBold"/>
+              <TextBox x:Name="ServiceNameBox" PlaceholderText="Название" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+              <TextBox x:Name="ServiceDescBox" PlaceholderText="Описание" AcceptsReturn="True" Height="80" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+              <TextBox x:Name="ServicePriceBox" PlaceholderText="Цена (₽)" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+              <ComboBox x:Name="ServiceDirectionCombo" PlaceholderText="Коллекция / направление" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0"/>
+              <ComboBox x:Name="ServiceCategoryCombo" PlaceholderText="Категория" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0"/>
+              <CheckBox x:Name="ServiceHolidayCheck" Content="Связано с праздником"/>
+              <TextBlock x:Name="ServiceUpdatedText" Foreground="#FFA6ADC8" FontSize="12"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Мастера и услуги">
+        <Grid RowDefinitions="Auto,*" Margin="0,10,0,0" RowSpacing="12">
+
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Мастер:" VerticalAlignment="Center" Foreground="#FFE0E6F0"/>
+            <ComboBox x:Name="MastersCombo" MinWidth="240" PlaceholderText="Выберите мастера" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0"/>
+            <Button x:Name="SaveLinksButton" Content="Сохранить привязки" Padding="12,6" Background="#FF4C8BF5" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+          </StackPanel>
+
+          <Border Grid.Row="1" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+            <ScrollViewer>
+              <StackPanel x:Name="MasterServicesPanel" Spacing="6"/>
+            </ScrollViewer>
+          </Border>
+
+        </Grid>
+      </TabItem>
+
+      <TabItem Header="Квалификация">
+        <Grid RowDefinitions="Auto,*" Margin="0,10,0,0" RowSpacing="12">
+          <TextBlock Text="Заявки мастеров" Foreground="#FFE0E6F0" FontWeight="SemiBold"/>
+          <Border Grid.Row="1" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+            <ListBox x:Name="QualificationList" Background="Transparent" BorderThickness="0"/>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <TabItem Header="Отзывы">
+        <Border Margin="0,10,0,0" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+          <ScrollViewer>
+            <StackPanel x:Name="ModeratorReviewsPanel" Spacing="12"/>
+          </ScrollViewer>
+        </Border>
+      </TabItem>
+
+    </TabControl>
+
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,26 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             x:Class="Mathieu.Views.AdminDashboard">
+  <Grid Background="#FF1E1E2E">
+
+    <DockPanel>
+
+      <Border DockPanel.Dock="Top" Padding="16,12" Background="#FF2A2A3C" CornerRadius="0,0,12,12">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+          <TextBlock Text="Панель администратора" VerticalAlignment="Center" Foreground="#FFE0E6F0" FontSize="16" FontWeight="SemiBold"/>
+          <Button x:Name="AddEmployeeButton" Grid.Column="1" Content="Добавить сотрудника" Padding="12,6" Background="#FF4C8BF5" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+          <Button x:Name="LogoutButton" Grid.Column="2" Content="Выйти" Padding="12,6" Background="#FFE64545" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+        </Grid>
+      </Border>
+
+      <Grid Margin="16" RowDefinitions="Auto,*" RowSpacing="12">
+        <TextBlock Text="Пользователи" Foreground="#FFE0E6F0" FontSize="15" FontWeight="SemiBold"/>
+        <Border Grid.Row="1" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+          <ListBox x:Name="UsersList" Background="Transparent" BorderThickness="0"/>
+        </Border>
+      </Grid>
+
+    </DockPanel>
+
+  </Grid>
+</UserControl>

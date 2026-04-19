@@ -1,0 +1,19 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+             x:Class="Mathieu.Views.RegisterView">
+  <Grid Background="#FF1E1E2E">
+    <ScrollViewer HorizontalAlignment="Center">
+      <Border Margin="32" Padding="24" Background="#FF2A2A3C" CornerRadius="16">
+        <StackPanel Spacing="14" MaxWidth="420">
+          <TextBlock Text="Регистрация" FontSize="26" FontWeight="SemiBold" Foreground="#FFE0E6F0"/>
+          <TextBox x:Name="DisplayNameBox" PlaceholderText="Имя" Background="#FF1E1E2E" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+          <TextBox x:Name="EmailBox" PlaceholderText="Email" Background="#FF1E1E2E" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+          <TextBox x:Name="PasswordBox" PlaceholderText="Пароль (не короче 6 символов)" PasswordChar="•" Background="#FF1E1E2E" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+          <Button x:Name="RegisterButton" Content="Создать аккаунт" Background="#FF4C8BF5" Foreground="White" BorderThickness="0" Padding="12,8" HorizontalContentAlignment="Center"/>
+          <Button x:Name="GoToLoginButton" Content="Уже есть аккаунт? Войти" Background="Transparent" Foreground="#FF89B4FA" BorderThickness="0" HorizontalContentAlignment="Center"/>
+          <TextBlock x:Name="ErrorText" Foreground="#FFF38BA8" TextWrapping="Wrap" IsVisible="False"/>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

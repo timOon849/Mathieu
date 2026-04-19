@@ -1,0 +1,80 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Mathieu.Views.ClientDashboard">
+
+  <Grid ColumnDefinitions="220,*">
+<StackPanel Background="#2B2D31" Spacing="8">
+  <Border Height="120" Background="#3A3D41" CornerRadius="6">
+    <Image Source="avares://Mathieu/Resources/Brand/logo.png" Stretch="Uniform"/>
+  </Border>
+
+  <Border Height="1" Background="#444" Margin="0,10,0,10"/>
+
+  <Button x:Name="NavLogout" Content="Выход" Height="42"/>
+</StackPanel>
+
+    <DockPanel Grid.Column="1">
+      <Border DockPanel.Dock="Top" Padding="10" Background="#313244">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+          <TextBlock x:Name="BalanceText" VerticalAlignment="Center" Foreground="#CDD6F4" FontSize="14"/>
+          <Button x:Name="TopUpButton" Grid.Column="1" Content="Пополнить" MinWidth="120"/>
+          <Button x:Name="RefreshButton" Grid.Column="2" Content="Обновить" MinWidth="100"/>
+          <Button x:Name="LogoutButton" Grid.Column="3" Content="Выйти" MinWidth="100"/>
+        </Grid>
+      </Border>
+
+      <TabControl Margin="10">
+        <TabItem Header="Косплей">
+          <Grid RowDefinitions="Auto,*" RowSpacing="10">
+            <Grid ColumnDefinitions="*,200" ColumnSpacing="10">
+              <TextBox x:Name="CosplaySearchBox" Watermark="Поиск по названию или описанию..."/>
+              <ComboBox x:Name="CosplayDirectionFilter" Grid.Column="1"/>
+            </Grid>
+            <ScrollViewer Grid.Row="1">
+              <StackPanel x:Name="CosplayServicesPanel" Spacing="10"/>
+            </ScrollViewer>
+          </Grid>
+        </TabItem>
+
+        <TabItem Header="Кастомизация">
+          <Grid RowDefinitions="Auto,*" RowSpacing="10">
+            <Grid ColumnDefinitions="*,200" ColumnSpacing="10">
+              <TextBox x:Name="CustomSearchBox" Watermark="Поиск по названию или описанию..."/>
+              <ComboBox x:Name="CustomDirectionFilter" Grid.Column="1"/>
+            </Grid>
+            <ScrollViewer Grid.Row="1">
+              <StackPanel x:Name="CustomServicesPanel" Spacing="10"/>
+            </ScrollViewer>
+          </Grid>
+        </TabItem>
+
+        <TabItem Header="Мои записи">
+          <ListBox x:Name="BookingsList" Margin="0,8,0,0"/>
+        </TabItem>
+
+        <TabItem Header="Мои отзывы">
+          <ScrollViewer Margin="0,8,0,0">
+            <StackPanel x:Name="MyReviewsPanel" Spacing="10"/>
+          </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="Отзыв">
+          <StackPanel Margin="0,12,0,0" Spacing="10" MaxWidth="520" HorizontalAlignment="Left">
+            <TextBlock Text="Тип отзыва" Foreground="#BAC2DE"/>
+            <ComboBox x:Name="ReviewTargetType">
+              <ComboBoxItem Content="Услуга" Tag="service"/>
+              <ComboBoxItem Content="Мастер" Tag="master"/>
+            </ComboBox>
+            <ComboBox x:Name="ReviewTargetPicker"/>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="Оценка (1–5)" VerticalAlignment="Center" Foreground="#BAC2DE"/>
+              <NumericUpDown x:Name="ReviewRating" Minimum="1" Maximum="5" Value="5" Width="120"/>
+            </StackPanel>
+            <TextBox x:Name="ReviewComment" Watermark="Текст отзыва" AcceptsReturn="True" Height="100"/>
+            <Button x:Name="SubmitReviewButton" Content="Отправить отзыв" HorizontalAlignment="Left" MinWidth="160"/>
+          </StackPanel>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </Grid>
+</UserControl>

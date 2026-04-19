@@ -1,0 +1,45 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Mathieu.Views.MasterDashboard">
+  <DockPanel Background="#FF1E1E2E">
+    <Border DockPanel.Dock="Top" Padding="16,12" Background="#FF2A2A3C" CornerRadius="0,0,12,12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock x:Name="HeaderText" VerticalAlignment="Center" Foreground="#FFE0E6F0" FontSize="16" FontWeight="SemiBold"/>
+        <Button x:Name="LogoutButton" Grid.Column="1" Content="Выйти" Padding="12,6" Background="#FFE64545" Foreground="White" BorderThickness="0" CornerRadius="8"/>
+      </Grid>
+    </Border>
+
+    <TabControl Margin="16">
+
+      <TabItem Header="Записи ко мне">
+        <Border Margin="0,10,0,0" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+          <ListBox x:Name="BookingsList" Background="Transparent" BorderThickness="0"/>
+        </Border>
+      </TabItem>
+
+      <TabItem Header="Мои услуги">
+        <Border Margin="0,10,0,0" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+          <ListBox x:Name="ServicesList" Background="Transparent" BorderThickness="0"/>
+        </Border>
+      </TabItem>
+
+      <TabItem Header="Отзывы">
+        <Border Margin="0,10,0,0" Background="#FF2A2A3C" CornerRadius="12" Padding="10">
+          <ScrollViewer>
+            <StackPanel x:Name="MasterReviewsPanel" Spacing="12"/>
+          </ScrollViewer>
+        </Border>
+      </TabItem>
+
+      <TabItem Header="Повышение квалификации">
+        <StackPanel Margin="0,16,0,0" Spacing="12" MaxWidth="560" HorizontalAlignment="Left">
+          <TextBlock Text="Комментарий к заявке" Foreground="#FFE0E6F0"/>
+          <TextBox x:Name="QualificationNote" AcceptsReturn="True" Height="100" PlaceholderText="Опишите, какие навыки хотите подтвердить" Background="#FF2A2A3C" Foreground="#FFE0E6F0" BorderThickness="0" Padding="10"/>
+          <Button x:Name="SubmitQualificationButton" Content="Отправить заявку" Padding="12,6" Background="#FF4C8BF5" Foreground="White" BorderThickness="0" CornerRadius="8" HorizontalAlignment="Left"/>
+          <TextBlock x:Name="QualificationStatus" Foreground="#FFA6ADC8" TextWrapping="Wrap"/>
+        </StackPanel>
+      </TabItem>
+
+    </TabControl>
+  </DockPanel>
+</UserControl>
